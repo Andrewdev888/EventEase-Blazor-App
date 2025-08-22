@@ -1,0 +1,23 @@
+@* EventCard.razor *@
+
+<div class="event-card">
+    <h2><input @bind="Event.Name" placeholder="Event Name" /></h2>
+    <p><input type="date" @bind="Event.Date" /></p>
+    <p><textarea @bind="Event.Description" placeholder="Event Description"></textarea></p>
+    <button @onclick="Register">Register</button>
+</div>
+
+@code {
+    [Parameter]
+    public EventModel Event { get; set; } = new EventModel();
+    
+    [Parameter]
+    public EventCallback OnRegister { get; set; }
+
+    private void Register()
+    {
+        OnRegister.InvokeAsync(null);
+    }
+    [Parameter]
+public EventCallback<EventModel> EventChanged { get; set; }
+}

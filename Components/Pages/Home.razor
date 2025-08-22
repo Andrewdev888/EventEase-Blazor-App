@@ -1,0 +1,23 @@
+﻿@page "/"
+@using EventEase.Models
+
+<h3>Crear Nuevo Evento</h3>
+<EventCard @bind-Event="newEvent" />
+
+<hr />
+
+<h3>Eventos Próximos</h3>
+<div class="card p-3 my-3">
+    <h4>Conferencia de Blazor 2025</h4>
+    <AttendanceTracker AttendeesCount="@currentAttendees" OnAttendeesChanged="UpdateAttendees" />
+</div>
+
+@code {
+    private EventModel newEvent = new EventModel();
+    private int currentAttendees = 0;
+
+    private void UpdateAttendees(int newCount)
+    {
+        currentAttendees = newCount;
+    }
+}
